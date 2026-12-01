@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-qms-capa-hero-en-dark.webp">
-  <img src="docs/assets/dsh-qms-capa-hero-en-light.webp" width="100%" alt="dsh-qms-capa: बाईं ओर प्लगइन का नाम और दो मूल्य-पंक्तियाँ; दाईं ओर एक NCR घटना का प्रभाव-क्षेत्र — पाँच-फ़ील्ड डिडुप्लिकेशन कुंजी (P1, M-1001, L-1001, D-101, 2026-03-01) और डुप्लिकेट शाखा, स्टॉक तथा पारगमन स्नैपशॉट की दो पट्टियाँ जो एक ही निर्णय पर मिलती हैं (affected 2, recall_hint true, evidence_sha256), और नीचे CAPA A रिकॉर्ड खुला जबकि 8D d1 पर है; पाद में लिखा है कि नमूना संश्लेषित है, वास्तविक संयंत्र डेटा नहीं">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-hero-en-light.webp" width="100%" alt="dsh-qms-capa: बाईं ओर प्लगइन का नाम और दो मूल्य-पंक्तियाँ; दाईं ओर एक NCR घटना का प्रभाव-क्षेत्र — पाँच-फ़ील्ड डिडुप्लिकेशन कुंजी (P1, M-1001, L-1001, D-101, 2026-03-01) और डुप्लिकेट शाखा, स्टॉक तथा पारगमन स्नैपशॉट की दो पट्टियाँ जो एक ही निर्णय पर मिलती हैं (affected 2, recall_hint true, evidence_sha256), और नीचे CAPA A रिकॉर्ड खुला जबकि 8D d1 पर है; पाद में लिखा है कि नमूना संश्लेषित है, वास्तविक संयंत्र डेटा नहीं">
 </picture>
 
 # dsh-qms-capa
@@ -40,8 +40,8 @@ dsh plugin --profile <name> add dsh-qms-capa
 `dsh-qms-capa` DeepSeek Harness के भीतर पूरी तरह स्थानीय गुणवत्ता-घटना पाइपलाइन चलाता है: NCR पंक्तियों को स्टोर में डुप्लिकेट-रहित करता है (कुंजी है `plant`+`material`+`lot`+`defect_code`+`found_date` का बिल्कुल समान होना), बैच alias को कैनोनिकल लॉट में हल करता है, स्टॉक और ट्रांज़िट स्नैपशॉट के आधार पर प्रभावित सतह का आकलन करता है, और फिर एक CAPA या 8D खोलकर उसे स्थितियों में आगे बढ़ाता है। टूल के नाम ही स्थिर API हैं (`qms_*`): क्रम है इनजेस्ट → alias → impact → CAPA/8D → समीक्षा। इनपुट और आउटपुट आपकी मशीन पर ही रहते हैं; कोई नेटवर्क अनुरोध नहीं, कोई मॉडल कॉल नहीं।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-qms-capa-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-qms-capa-flow-v5-light.svg" width="100%" alt="dsh-qms-capa संरचना: बाईं ओर ऊर्ध्वाधर इनजेस्ट स्पाइन (आठ-कॉलम ncrs.csv, qms_ncr जो 12 नई पंक्तियों को 3 डुप्लिकेट से अलग करता है जो अपनी पहले की आईडी रखते हैं, qms_batch_alias जो L-1001 को कैनोनिकल लॉट LOT-A से जोड़ता है); प्रभाव प्लेट उस लॉट के लिए स्टॉक और पारगमन स्नैपशॉट पट्टियाँ स्कैन करके एक निर्णय पर पहुँचती है (affected 2, recall_hint true, evidence_sha256), और छूटे स्नैपशॉट के लिए डैश्ड द्वार है; नीचे CAPA और 8D की दो स्थिति-पट्टियाँ ग्रेड-आधारित देय तिथियाँ और खाली discipline का द्वार दिखाती हैं, तथा दो केवल-पढ़ने वाले समीक्षा कार्ड उन पट्टियों को पढ़ते हैं बिना लिखे; हर R1 लेखन स्थानीय qms स्टोरेज डोमेन में जाता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-flow-v5-light.svg" width="100%" alt="dsh-qms-capa संरचना: बाईं ओर ऊर्ध्वाधर इनजेस्ट स्पाइन (आठ-कॉलम ncrs.csv, qms_ncr जो 12 नई पंक्तियों को 3 डुप्लिकेट से अलग करता है जो अपनी पहले की आईडी रखते हैं, qms_batch_alias जो L-1001 को कैनोनिकल लॉट LOT-A से जोड़ता है); प्रभाव प्लेट उस लॉट के लिए स्टॉक और पारगमन स्नैपशॉट पट्टियाँ स्कैन करके एक निर्णय पर पहुँचती है (affected 2, recall_hint true, evidence_sha256), और छूटे स्नैपशॉट के लिए डैश्ड द्वार है; नीचे CAPA और 8D की दो स्थिति-पट्टियाँ ग्रेड-आधारित देय तिथियाँ और खाली discipline का द्वार दिखाती हैं, तथा दो केवल-पढ़ने वाले समीक्षा कार्ड उन पट्टियों को पढ़ते हैं बिना लिखे; हर R1 लेखन स्थानीय qms स्टोरेज डोमेन में जाता है">
 </picture>
 
 **उपयुक्त**: निश्चित स्कीमा वाला NCR लेजर (CSV), जिसमें दर्जनों से सैकड़ों पंक्तियाँ हों और CAPA/8D खोलने से पहले डुप्लिकेट पंक्तियों तथा प्रभावित लॉट की पुष्टि करनी हो। **उपयुक्त नहीं**: बिना लॉट या तारीख वाले हस्तलिखित रिकॉर्ड; सीधा MES/ERP कनेक्शन (यह पैकेज किसी बाहरी सिस्टम से नहीं जुड़ता); क्वालिटी इंजीनियर के मूल-कारण निर्णय का स्थान लेना।
@@ -155,11 +155,11 @@ R0 = केवल पढ़ना; R1 = केवल स्थानीय `qms`
 | SKU-08-A08 | CAPA प्रभावशीलता समीक्षा | 1 | 1 | true | public/synthetic | false |
 | PS1-QS01 | quickstart नमूना गोल्डन से मेल | 1/1 | 1 | true | synthetic/quickstart | true |
 
-![dsh-qms-capa का असली टर्मिनल आउटपुट, एनिमेटेड: 15 सिंथेटिक NCR पंक्तियाँ → 12 नई / 3 डुप्लिकेट, alias L-1001 → LOT-A, ग्रेड-A CAPA खुली और 8D D1 पर](docs/assets/dsh-qms-capa-demo.gif)
+![dsh-qms-capa का असली टर्मिनल आउटपुट, एनिमेटेड: 15 सिंथेटिक NCR पंक्तियाँ → 12 नई / 3 डुप्लिकेट, alias L-1001 → LOT-A, ग्रेड-A CAPA खुली और 8D D1 पर](https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-demo.gif)
 
 *उसी असली कमांड का एनिमेटेड टर्मिनल रीप्ले (2026-11-21 को `node samples/quickstart/run.mjs` दोबारा चलाया गया; आउटपुट गोल्डन फ़ाइल से मेल खाता है)।*
 
-![dsh-qms-capa quickstart का वास्तविक टर्मिनल आउटपुट: 15 सिंथेटिक NCR पंक्तियाँ → 12 नई / 3 डुप्लिकेट, alias L-1001 → LOT-A, ग्रेड-A CAPA खुली और 8D D1 पर](docs/assets/quickstart.png)
+![dsh-qms-capa quickstart का वास्तविक टर्मिनल आउटपुट: 15 सिंथेटिक NCR पंक्तियाँ → 12 नई / 3 डुप्लिकेट, alias L-1001 → LOT-A, ग्रेड-A CAPA खुली और 8D D1 पर](https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/quickstart.png)
 
 *वास्तविक `node samples/quickstart/run.mjs --check` टर्मिनल रन (2026-11-02) से कैप्चर; सामग्री गोल्डन फ़ाइल से मेल खाती है।*
 

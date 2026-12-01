@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-qms-capa-hero-en-dark.webp">
-  <img src="docs/assets/dsh-qms-capa-hero-en-light.webp" width="100%" alt="dsh-qms-capa: a la izquierda el nombre del plugin y dos frases de valor; a la derecha, el campo de impacto de un evento NCR — la clave de deduplicación de cinco campos (P1, M-1001, L-1001, D-101, 2026-03-01) junto a la rama de duplicados, los carriles de instantáneas de stock y tránsito que confluyen en un solo veredicto (affected 2, recall_hint true, evidence_sha256), y debajo el registro CAPA A abierto mientras el 8D sigue en d1; el pie indica que la muestra es sintética, no datos de planta">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-hero-en-light.webp" width="100%" alt="dsh-qms-capa: a la izquierda el nombre del plugin y dos frases de valor; a la derecha, el campo de impacto de un evento NCR — la clave de deduplicación de cinco campos (P1, M-1001, L-1001, D-101, 2026-03-01) junto a la rama de duplicados, los carriles de instantáneas de stock y tránsito que confluyen en un solo veredicto (affected 2, recall_hint true, evidence_sha256), y debajo el registro CAPA A abierto mientras el 8D sigue en d1; el pie indica que la muestra es sintética, no datos de planta">
 </picture>
 
 # dsh-qms-capa
@@ -40,8 +40,8 @@ dsh plugin --profile <name> add dsh-qms-capa
 `dsh-qms-capa` ejecuta una canalización de eventos de calidad totalmente local dentro de DeepSeek Harness: deduplica las filas de NCR en el almacén (la clave es que `plant`+`material`+`lot`+`defect_code`+`found_date` sean idénticos), resuelve los alias de lote a lotes canónicos, evalúa la superficie afectada contra las instantáneas de stock y tránsito, y luego abre una CAPA o un 8D y lo avanza por sus estados. Los nombres de herramienta son la API estable (`qms_*`): se llaman como ingesta → alias → impacto → CAPA/8D → revisión. La entrada y la salida se quedan en la máquina; no hay peticiones de red ni llamadas a un modelo.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-qms-capa-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-qms-capa-flow-v5-light.svg" width="100%" alt="dsh-qms-capa, estructura: una columna vertebral de ingesta a la izquierda (el ncrs.csv de ocho columnas, qms_ncr que separa 12 filas nuevas de 3 duplicados que conservan su identificador, qms_batch_alias que lleva L-1001 al lote canónico LOT-A); la placa de impacto escanea los carriles de stock y tránsito para ese lote y converge en un veredicto (affected 2, recall_hint true, evidence_sha256), con una puerta discontinua para una instantánea ausente; debajo, dos carriles de estado para CAPA y 8D con los vencimientos por grado y la puerta de disciplina vacía, y dos tarjetas de revisión de solo lectura que leen esos carriles sin escribir; toda escritura R1 cae en el dominio de almacenamiento qms local">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-flow-v5-light.svg" width="100%" alt="dsh-qms-capa, estructura: una columna vertebral de ingesta a la izquierda (el ncrs.csv de ocho columnas, qms_ncr que separa 12 filas nuevas de 3 duplicados que conservan su identificador, qms_batch_alias que lleva L-1001 al lote canónico LOT-A); la placa de impacto escanea los carriles de stock y tránsito para ese lote y converge en un veredicto (affected 2, recall_hint true, evidence_sha256), con una puerta discontinua para una instantánea ausente; debajo, dos carriles de estado para CAPA y 8D con los vencimientos por grado y la puerta de disciplina vacía, y dos tarjetas de revisión de solo lectura que leen esos carriles sin escribir; toda escritura R1 cae en el dominio de almacenamiento qms local">
 </picture>
 
 **Encaja**: un libro de NCR (CSV) de esquema fijo con decenas o cientos de filas, cuando se quieren confirmar duplicados y lotes afectados antes de abrir una CAPA/8D. **No encaja**: registros manuscritos sin lote ni fecha; una conexión directa a MES/ERP (este paquete no habla con ningún sistema externo); sustituir el juicio de causa raíz de un ingeniero de calidad.
@@ -155,11 +155,11 @@ El registro de aceptación está en `ACCEPTANCE.csv`: las 9 comprobaciones públ
 | SKU-08-A08 | Revisión de efectividad de CAPA | 1 | 1 | true | public/synthetic | false |
 | PS1-QS01 | La muestra quickstart coincide con el archivo dorado | 1/1 | 1 | true | synthetic/quickstart | true |
 
-![Salida real de terminal de dsh-qms-capa en movimiento: 15 filas NCR sintéticas → 12 nuevas / 3 duplicadas, alias L-1001 → LOT-A, CAPA de grado A abierta y el 8D en D1](docs/assets/dsh-qms-capa-demo.gif)
+![Salida real de terminal de dsh-qms-capa en movimiento: 15 filas NCR sintéticas → 12 nuevas / 3 duplicadas, alias L-1001 → LOT-A, CAPA de grado A abierta y el 8D en D1](https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-demo.gif)
 
 *Reproducción animada del mismo comando real (se volvió a ejecutar `node samples/quickstart/run.mjs` el 2026-11-21; la salida coincide con el archivo dorado).*
 
-![Salida real de terminal del quickstart de dsh-qms-capa: 15 filas de NCR sintéticas → 12 nuevas / 3 duplicadas, alias L-1001 → LOT-A, CAPA de grado A abierta y 8D en D1](docs/assets/quickstart.png)
+![Salida real de terminal del quickstart de dsh-qms-capa: 15 filas de NCR sintéticas → 12 nuevas / 3 duplicadas, alias L-1001 → LOT-A, CAPA de grado A abierta y 8D en D1](https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/quickstart.png)
 
 *Captura real de `node samples/quickstart/run.mjs --check` (2026-11-02); el contenido coincide con el archivo dorado.*
 

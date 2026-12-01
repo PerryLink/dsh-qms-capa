@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-qms-capa-hero-en-dark.webp">
-  <img src="docs/assets/dsh-qms-capa-hero-en-light.webp" width="100%" alt="dsh-qms-capa: the plugin name and two value lines on the left; on the right the impact field of one NCR event — the five-field dedupe key (P1, M-1001, L-1001, D-101, 2026-03-01) beside a duplicate branch, the stock and intransit snapshot lanes converging on one verdict (affected 2, recall_hint true, evidence_sha256), and below it the CAPA A record opened while the 8D sits at d1; the footer marks the sample as synthetic, not plant data">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-hero-en-light.webp" width="100%" alt="dsh-qms-capa: the plugin name and two value lines on the left; on the right the impact field of one NCR event — the five-field dedupe key (P1, M-1001, L-1001, D-101, 2026-03-01) beside a duplicate branch, the stock and intransit snapshot lanes converging on one verdict (affected 2, recall_hint true, evidence_sha256), and below it the CAPA A record opened while the 8D sits at d1; the footer marks the sample as synthetic, not plant data">
 </picture>
 
 # dsh-qms-capa
@@ -40,8 +40,8 @@ dsh plugin --profile <name> add dsh-qms-capa
 `dsh-qms-capa` runs a fully local quality-event pipeline inside DeepSeek Harness: it deduplicates NCR rows into the store (the key is `plant`+`material`+`lot`+`defect_code`+`found_date` being identical), resolves batch aliases to canonical lots, evaluates the affected surface against stock and in-transit snapshots, then opens a CAPA or an 8D and advances it through its states. Tool names are the stable API (`qms_*`): call them as ingest → alias → impact → CAPA/8D → review. Input and output stay on the machine; there are no network requests and no model calls.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-qms-capa-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-qms-capa-flow-v5-light.svg" width="100%" alt="dsh-qms-capa structure: a vertical ingest spine on the left (the eight-column ncrs.csv, qms_ncr splitting 12 new rows from 3 duplicates that keep their existing id, qms_batch_alias mapping L-1001 to the canonical lot LOT-A); the impact plate scans the stock and intransit snapshot lanes for that lot and converges on one verdict (affected 2, recall_hint true, evidence_sha256), with a dashed gate for a missing snapshot; below, two state rails for CAPA and 8D carry the grade-based due dates and the empty-discipline gate, and two read-only review cards read those rails back without writing; every R1 write lands in the local qms storage domain">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-flow-v5-light.svg" width="100%" alt="dsh-qms-capa structure: a vertical ingest spine on the left (the eight-column ncrs.csv, qms_ncr splitting 12 new rows from 3 duplicates that keep their existing id, qms_batch_alias mapping L-1001 to the canonical lot LOT-A); the impact plate scans the stock and intransit snapshot lanes for that lot and converges on one verdict (affected 2, recall_hint true, evidence_sha256), with a dashed gate for a missing snapshot; below, two state rails for CAPA and 8D carry the grade-based due dates and the empty-discipline gate, and two read-only review cards read those rails back without writing; every R1 write lands in the local qms storage domain">
 </picture>
 
 **Good fit**: a fixed-schema NCR ledger (CSV) with tens to hundreds of rows, where duplicate rows and the affected batches should be confirmed before a CAPA/8D is opened. **Not a fit**: handwritten records with no lot or date; a direct MES/ERP connection (this package talks to no external system); replacing a quality engineer's root-cause judgement.
@@ -155,11 +155,11 @@ The acceptance record lives in `ACCEPTANCE.csv`: all 9 public/synthetic checks a
 | SKU-08-A08 | CAPA effectiveness review | 1 | 1 | true | public/synthetic | false |
 | PS1-QS01 | Quickstart sample matches the golden file | 1/1 | 1 | true | synthetic/quickstart | true |
 
-![dsh-qms-capa quickstart real terminal output, animated: 15 synthetic NCR rows → 12 new / 3 duplicates, alias L-1001 → LOT-A, a grade-A CAPA opened and the 8D at D1](docs/assets/dsh-qms-capa-demo.gif)
+![dsh-qms-capa quickstart real terminal output, animated: 15 synthetic NCR rows → 12 new / 3 duplicates, alias L-1001 → LOT-A, a grade-A CAPA opened and the 8D at D1](https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-demo.gif)
 
 *Animated terminal replay of the same real command (re-ran `node samples/quickstart/run.mjs` on 2026-11-21; output matches the golden file).*
 
-![dsh-qms-capa quickstart real terminal output: 15 synthetic NCR rows → 12 new / 3 duplicates, alias L-1001 → LOT-A, a grade-A CAPA opened and the 8D at D1](docs/assets/quickstart.png)
+![dsh-qms-capa quickstart real terminal output: 15 synthetic NCR rows → 12 new / 3 duplicates, alias L-1001 → LOT-A, a grade-A CAPA opened and the 8D at D1](https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/quickstart.png)
 
 *Captured from the real `node samples/quickstart/run.mjs --check` terminal run (2026-11-02); the content matches the golden file.*
 
