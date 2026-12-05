@@ -11,7 +11,7 @@
 
 Um plugin local de eventos de qualidade para o DeepSeek Harness: lê um livro CSV com cabeçalho fixo, deduplica linhas, resolve alias de lotes, avalia o impacto em estoque e em trânsito e avança o estado de CAPA e D1–D8 — sem rede, sem chamadas ao modelo.
 
-Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

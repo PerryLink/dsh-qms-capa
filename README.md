@@ -11,7 +11,7 @@
 
 面向 DeepSeek Harness 的本地质量事件插件：读固定表头的 CSV 台账，去重、解析批次别名、评估库存/途中影响，按 D1–D8 与 CAPA 状态推进；全程不联网、不调用模型。
 
-最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.1`（2026-11-22）。
+最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.4`（2026-12-05）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
@@ -319,7 +319,7 @@ pnpm run gate:sku08                                      # 验收门禁（写 ev
 pnpm run pack:check                                      # 发布 tarball 内容检查
 ```
 
-当前版本 `0.2.2`。
+当前版本 `0.2.3`。
 
 目录布局：
 
