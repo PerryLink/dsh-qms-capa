@@ -41,7 +41,7 @@ dsh plugin --profile <name> add dsh-qms-capa
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-flow-v5-light.svg" width="100%" alt="dsh-qms-capa structure: a vertical ingest spine on the left (the eight-column ncrs.csv, qms_ncr splitting 12 new rows from 3 duplicates that keep their existing id, qms_batch_alias mapping L-1001 to the canonical lot LOT-A); the impact plate scans the stock and intransit snapshot lanes for that lot and converges on one verdict (affected 2, recall_hint true, evidence_sha256), with a dashed gate for a missing snapshot; below, two state rails for CAPA and 8D carry the grade-based due dates and the empty-discipline gate, and two read-only review cards read those rails back without writing; every R1 write lands in the local qms storage domain">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-flow-v5-light.svg" width="100%" alt="dsh-qms-capa structure: a vertical ingest spine on the left (the eight-column ncrs.csv, qms_ncr splitting 12 new rows from 3 duplicates that keep their existing id, qms_batch_alias mapping L-1001 to the canonical lot LOT-A); the impact plate scans the stock and intransit snapshot lanes for that lot and converges on one verdict (affected 2, recall_hint true, evidence_sha256), with a dashed gate for a missing snapshot; below, two state rails for CAPA and 8D carry the grade-based due dates and the ten-character-discipline gate, and two read-only review cards read those rails back without writing; every R1 write lands in the local qms storage domain">
 </picture>
 
 **Good fit**: a fixed-schema NCR ledger (CSV) with tens to hundreds of rows, where duplicate rows and the affected batches should be confirmed before a CAPA/8D is opened. **Not a fit**: handwritten records with no lot or date; a direct MES/ERP connection (this package talks to no external system); replacing a quality engineer's root-cause judgement.
@@ -108,9 +108,9 @@ quickstart ok
 - **NCR ingest and dedupe** — `qms_ncr` validates that `plant`/`material`/`lot`/`defect_code`/`found_date` are non-empty, then dedupes on the key built from those five fields; a duplicate returns the existing `ncr_id` and never overwrites or changes the quantity. One call returns the new ids, the duplicate ids, and `field_f1`.
 - **Batch aliases** — `qms_batch_alias` points an MES-side temporary lot (such as `L-1001`) at a canonical lot (such as `LOT-A`); `set` requires `canonical`, `resolve` returns the alias unchanged when it misses. Impact evaluation follows aliases automatically.
 - **Impact evaluation** — `qms_impact` reads both the `stock` and `intransit` lot lists, merges them through alias resolution, and returns `affected` and `recall_hint`; the SHA-256 of the snapshot JSON is recorded as `evidence_sha256`. A missing snapshot fails with `E_QMS_IMPACT_INCOMPLETE`.
-- **CAPA lifecycle** — `qms_capa` supports `open`/`classify`/`advance`; grades A/B/C put `due_date` 7/14/30 days out, and the state advances `opened → contained → root_cause → corrective → verified → closed`. `classify` recomputes the due date for the new grade.
-- **8D with an evidence gate** — `qms_8d` supports `open`/`update`/`advance` and records D1–D8 evidence per discipline; advancing while the current discipline has no content is refused (`E_QMS_STEP_ILLEGAL`), so no step is skipped.
-- **Read-only reviews** — `qms_8d_check` reports missing/thin D1–D8 disciplines and `ready_to_close`; `qms_capa_effectiveness` reports the state gate, overdue flag, and recurrence blocker. Neither writes the store or approves anything.
+- **CAPA lifecycle** — `qms_capa` supports `open`/`classify`/`advance`; grades A/B/C put `due_date` 7/14/30 days out, and the state advances `opened → contained → root_cause → corrective → verified → closed`. `advance` requires at least 10 characters of `content` at the root_cause/corrective/verified steps and stores them as `root_cause`/`corrective`/`verification`; missing evidence is refused. `classify` recomputes the due date for the new grade.
+- **8D with an evidence gate** — `qms_8d` supports `open`/`update`/`advance` and records D1–D8 evidence per discipline; advancing while the current discipline has fewer than 10 characters is refused (`E_QMS_EVIDENCE_MISSING`), so no step is skipped.
+- **Read-only reviews** — `qms_8d_check` reports missing/thin D1–D8 disciplines and `ready_to_close`; `qms_capa_effectiveness` reports the state gate, overdue flag, recurrence blocker, and missing root_cause/corrective/verification evidence. Neither writes the store or approves anything.
 - **Fully local** — no network, no model calls, no uploads; it reads and writes only its own `qms` storage domain and never modifies the CSV you provide.
 
 ### Tool surface
@@ -175,7 +175,7 @@ This plugin has no Schemastery `Config` fields; `cordis.patch.yml` only inserts 
 | CSV header | fixed, eight columns | `plant,material,lot,defect_code,found_date,quantity,source,recurrence_of`; dates are `YYYY-MM-DD` |
 | Dedupe key | five fields | `plant+material+lot+defect_code+found_date` identical means duplicate |
 | CAPA due date | A=7 / B=14 / C=30 days | `open`/`classify` computes `due_date` from the grade |
-| 8D advance gate | current discipline non-empty | Advancing without evidence for the current step is refused (`E_QMS_STEP_ILLEGAL`) |
+| 8D advance gate | current discipline at least 10 characters | Advancing with fewer than 10 characters of evidence for the current step is refused (`E_QMS_EVIDENCE_MISSING`) |
 | Batch size | ~1 MB recommended | The bundled sample is 15 rows, about 1 KB; split larger files |
 
 <details>
@@ -185,7 +185,7 @@ This plugin has no Schemastery `Config` fields; `cordis.patch.yml` only inserts 
 |---|---|---|
 | ncrs | `ncr_id` | plant, material, lot, defect_code, found_date, quantity, source, recurrence_of, created_at |
 | aliases | `alias` | alias, canonical |
-| capas | `capa_id` | ncr_id, grade (A/B/C), owner, due_date, state, created_at, updated_at |
+| capas | `capa_id` | ncr_id, grade (A/B/C), owner, due_date, state, root_cause/corrective/verification (optional), created_at, updated_at |
 | eightd | `eightd_id` | ncr_id, state (d1…d8/closed), data (D1–D8 evidence), created_at, updated_at |
 
 </details>
@@ -202,6 +202,7 @@ Every error is "one plain sentence (`E_QMS_*`) | Next: one action"; technical de
 | `E_QMS_LOT_UNRESOLVED` | The batch alias has no canonical lot |
 | `E_QMS_IMPACT_INCOMPLETE` | Impact evaluation is missing the stock or in-transit snapshot |
 | `E_QMS_STEP_ILLEGAL` | This step is not allowed in the record's current state |
+| `E_QMS_EVIDENCE_MISSING` | This step is missing enough evidence (fewer than 10 characters) |
 | `E_QMS_NCR_NOT_FOUND` | No NCR with that id |
 | `E_QMS_RECORD_NOT_FOUND` | No CAPA or 8D with that id |
 
@@ -262,7 +263,7 @@ No. The package is alpha / partial / not counted, uses public/synthetic data onl
 - **No OCR, no handwriting.** Records without a lot or date cannot be processed; convert scans to CSV by hand first.
 - **Bounded batch size.** Designed for about 1 MB; split larger batches into several files.
 - **Host services required.** The plugin `inject`s `tools` and `storageDomain`; a bare profile without storage never applies.
-- **Reviews are not approvals.** `qms_8d_check` only looks at missing/thin D1–D8 disciplines and `qms_capa_effectiveness` only at the state gate, overdue flag, and recurrence blocker; neither replaces a quality engineer's root-cause judgement or sign-off.
+- **Reviews are not approvals.** `qms_8d_check` only looks at missing/thin D1–D8 disciplines and `qms_capa_effectiveness` only at the state gate, overdue flag, recurrence blocker, and evidence completeness; neither replaces a quality engineer's root-cause judgement or sign-off.
 - **Duplicate import does not update.** A duplicate only returns the existing id; there is no upsert. Update the original record or change `found_date`.
 - **No UI.** Pure host tool surface: no browser half, no interface.
 - **Narrow Node range.** Only `>=24.9.0 <25`.
@@ -313,7 +314,7 @@ Related checkers (each is a separate package; install only the ones you need):
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm build && pnpm lint && pnpm typecheck && pnpm test   # 16 tests
+pnpm build && pnpm lint && pnpm typecheck && pnpm test   # 21 tests
 node samples/quickstart/run.mjs --check                  # golden replay
 pnpm run gate:sku08                                      # acceptance gate (writes evidence/ and ACCEPTANCE.csv)
 pnpm run pack:check                                      # publish tarball content check

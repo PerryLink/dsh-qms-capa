@@ -41,7 +41,7 @@ dsh plugin --profile <name> add dsh-qms-capa
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-flow-v5-light.svg" width="100%" alt="dsh-qms-capa 结构图：左侧纵向入库脊柱——八列 ncrs.csv、qms_ncr 把 12 条新增与 3 条重复分开（重复只返回已有编号）、qms_batch_alias 把 L-1001 归到正式批号 LOT-A；右侧上方是影响面，库存与途中两条快照通道扫描同一正式批号后汇成一个结论（affected 2、recall_hint true、evidence_sha256），缺任一份快照即以虚线边界报 E_QMS_IMPACT_INCOMPLETE；中间是 CAPA 与 8D 两条状态轨，标出等级到期 A+7/B+14/C+30 天与当前 discipline 为空即拒绝推进；下方两张只读复核卡沿虚线读回状态而不写库，底部是唯一落点 storage domain qms 与本地边界">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-flow-v5-light.svg" width="100%" alt="dsh-qms-capa 结构图：左侧纵向入库脊柱——八列 ncrs.csv、qms_ncr 把 12 条新增与 3 条重复分开（重复只返回已有编号）、qms_batch_alias 把 L-1001 归到正式批号 LOT-A；右侧上方是影响面，库存与途中两条快照通道扫描同一正式批号后汇成一个结论（affected 2、recall_hint true、evidence_sha256），缺任一份快照即以虚线边界报 E_QMS_IMPACT_INCOMPLETE；中间是 CAPA 与 8D 两条状态轨，标出等级到期 A+7/B+14/C+30 天与当前 discipline 少于 10 字即拒绝推进；下方两张只读复核卡沿虚线读回状态而不写库，底部是唯一落点 storage domain qms 与本地边界">
 </picture>
 
 **适合**：几十到几百行、字段固定的 NCR 台账（CSV）；要在开 CAPA/8D 前先确认重复单和受影响批次。**不适合**：没有批号或日期的手写记录；直连 MES/ERP（本包不连外部系统）；替代质量工程师做根因判断。
@@ -108,9 +108,9 @@ quickstart ok
 - **NCR 入库与去重** —— `qms_ncr` 先校验 `plant`/`material`/`lot`/`defect_code`/`found_date` 五列非空，再按这五字段拼成的 key 去重；重复行只返回已有 `ncr_id`，不覆盖、不改数量。单次调用返回新增编号、重复编号与 `field_f1`。
 - **批次别名** —— `qms_batch_alias` 把 MES 侧的临时批号（如 `L-1001`）指向正式批号（如 `LOT-A`）；`set` 必须给 `canonical`，`resolve` 未命中时原样返回。影响面评估会自动沿别名归并。
 - **影响面评估** —— `qms_impact` 同时读库存 `stock` 与途中 `intransit` 两个批次清单，按正式批号归并后返回 `affected`、`recall_hint`，并把快照 JSON 的 SHA-256 记为 `evidence_sha256`。缺任一份快照直接报 `E_QMS_IMPACT_INCOMPLETE`。
-- **CAPA 生命周期** —— `qms_capa` 支持 `open`/`classify`/`advance`；等级 A/B/C 分别把 `due_date` 定在 7/14/30 天后，状态按 `opened → contained → root_cause → corrective → verified → closed` 推进。`classify` 会按新等级重算期限。
-- **8D 与证据门槛** —— `qms_8d` 支持 `open`/`update`/`advance`，按 D1–D8 记录每步证据；当前 discipline 没有内容时拒绝推进（`E_QMS_STEP_ILLEGAL`），不会跳步。
-- **只读复核** —— `qms_8d_check` 报缺失/过薄的 D1–D8 与 `ready_to_close`；`qms_capa_effectiveness` 报状态门槛、超期与重复单阻断项。两者都不写库、不做批准。
+- **CAPA 生命周期** —— `qms_capa` 支持 `open`/`classify`/`advance`；等级 A/B/C 分别把 `due_date` 定在 7/14/30 天后，状态按 `opened → contained → root_cause → corrective → verified → closed` 推进；`advance` 在 root_cause/corrective/verified 三步要求至少 10 个字的 `content` 证据，并分别写入 `root_cause`/`corrective`/`verification`，缺证据拒绝推进。`classify` 会按新等级重算期限。
+- **8D 与证据门槛** —— `qms_8d` 支持 `open`/`update`/`advance`，按 D1–D8 记录每步证据；当前 discipline 少于 10 个字时拒绝推进（`E_QMS_EVIDENCE_MISSING`），不会跳步。
+- **只读复核** —— `qms_8d_check` 报缺失/过薄的 D1–D8 与 `ready_to_close`；`qms_capa_effectiveness` 报状态门槛、超期、重复单与 `root_cause`/`corrective`/`verification` 证据缺失。两者都不写库、不做批准。
 - **全程本地** —— 不联网、不调模型、不上传；只读写自己的 storage 域 `qms`，不改你给的 CSV。
 
 ### 工具面
@@ -175,7 +175,7 @@ R0 = 只读；R1 = 只写本机 storage 域 `qms`，从不联网。
 | CSV 表头 | 固定八列 | `plant,material,lot,defect_code,found_date,quantity,source,recurrence_of`；日期 `YYYY-MM-DD` |
 | 去重判据 | 五字段 | `plant+material+lot+defect_code+found_date` 完全相同即视为重复 |
 | CAPA 到期日 | A=7 / B=14 / C=30 天 | `open`/`classify` 时按等级计算 `due_date` |
-| 8D 推进门槛 | 当前 discipline 非空 | 当前步骤没有证据时拒绝推进（`E_QMS_STEP_ILLEGAL`） |
+| 8D 推进门槛 | 当前 discipline 至少 10 字 | 证据不足 10 字时拒绝推进（`E_QMS_EVIDENCE_MISSING`） |
 | 单批规模 | 建议 ≤ 1 MB | 自带样例 15 行约 1 KB；大文件请分批 |
 
 <details>
@@ -185,7 +185,7 @@ R0 = 只读；R1 = 只写本机 storage 域 `qms`，从不联网。
 |---|---|---|
 | ncrs | `ncr_id` | plant、material、lot、defect_code、found_date、quantity、source、recurrence_of、created_at |
 | aliases | `alias` | alias、canonical |
-| capas | `capa_id` | ncr_id、grade（A/B/C）、owner、due_date、state、created_at、updated_at |
+| capas | `capa_id` | ncr_id、grade（A/B/C）、owner、due_date、state、root_cause/corrective/verification（可选）、created_at、updated_at |
 | eightd | `eightd_id` | ncr_id、state（d1…d8/closed）、data（D1–D8 证据）、created_at、updated_at |
 
 </details>
@@ -202,6 +202,7 @@ R0 = 只读；R1 = 只写本机 storage 域 `qms`，从不联网。
 | `E_QMS_LOT_UNRESOLVED` | 批次别名没有对应的正式批号 |
 | `E_QMS_IMPACT_INCOMPLETE` | 影响面评估缺少库存或途中快照 |
 | `E_QMS_STEP_ILLEGAL` | 这一步在记录当前状态下不能做 |
+| `E_QMS_EVIDENCE_MISSING` | 这一步缺少足够的证据（少于 10 个字） |
 | `E_QMS_NCR_NOT_FOUND` | 找不到这个 NCR 编号 |
 | `E_QMS_RECORD_NOT_FOUND` | 找不到这条 CAPA 或 8D 记录 |
 
@@ -262,7 +263,7 @@ R0 = 只读；R1 = 只写本机 storage 域 `qms`，从不联网。
 - **无 OCR、无手写识别。** 没有批号或日期的手写记录处理不了；扫描件请先人工转成 CSV。
 - **单批规模有限。** 按 ≤ 1 MB 设计；更大批量请拆文件分批导入。
 - **需要宿主服务。** 插件 `inject` 了 `tools` 与 `storageDomain`；bare profile 不组合 storage 时不会 apply。
-- **复核不是批准。** `qms_8d_check` 只看 D1–D8 是否缺失/过薄，`qms_capa_effectiveness` 只看状态门槛、超期与重复单；两者都不替代质量工程师的根因判断或签署。
+- **复核不是批准。** `qms_8d_check` 只看 D1–D8 是否缺失/过薄，`qms_capa_effectiveness` 只看状态门槛、超期、重复单与证据完整性；两者都不替代质量工程师的根因判断或签署。
 - **重复导入不更新。** 重复单只返回已有编号，不做 upsert；要改数量请在原记录上更新或换 `found_date`。
 - **无 UI。** 纯 host 工具面，没有浏览器半，也没有界面。
 - **Node 区间窄。** 只支持 `>=24.9.0 <25`。
@@ -313,7 +314,7 @@ R0 = 只读；R1 = 只写本机 storage 域 `qms`，从不联网。
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm build && pnpm lint && pnpm typecheck && pnpm test   # 16 项测试
+pnpm build && pnpm lint && pnpm typecheck && pnpm test   # 21 项测试
 node samples/quickstart/run.mjs --check                  # 金标复跑
 pnpm run gate:sku08                                      # 验收门禁（写 evidence/ 与 ACCEPTANCE.csv）
 pnpm run pack:check                                      # 发布 tarball 内容检查
