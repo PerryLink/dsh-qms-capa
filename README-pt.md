@@ -58,7 +58,7 @@ No DSH você pode simplesmente dizer:
 1. **Instalar** (escolha um canal; npm é o recomendado):
 
    ```sh
-   # npm (recomendado, 0.2.1 publicado)
+   # npm (recomendado; atraso de publicação no npm: latest do registry=0.2.2 (em 2026-12-14); a versão local 0.2.8 está publicada como GitHub Release, pendente da recuperação do canal npm)
    dsh plugin --profile <name> add dsh-qms-capa
    # canal git (segue a main; lib/ é artefato de build e não entra no repositório, então rode pnpm install && pnpm build no checkout primeiro)
    dsh plugin --profile <name> add github:PerryLink/dsh-qms-capa
