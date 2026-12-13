@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-hero-en-light.webp" width="100%" alt="dsh-qms-capa: बाईं ओर प्लगइन का नाम और दो मूल्य-पंक्तियाँ; दाईं ओर एक NCR घटना का प्रभाव-क्षेत्र — पाँच-फ़ील्ड डिडुप्लिकेशन कुंजी (P1, M-1001, L-1001, D-101, 2026-03-01) और डुप्लिकेट शाखा, स्टॉक तथा पारगमन स्नैपशॉट की दो पट्टियाँ जो एक ही निर्णय पर मिलती हैं (affected 2, recall_hint true, evidence_sha256), और नीचे CAPA A रिकॉर्ड खुला जबकि 8D d1 पर है; पाद में लिखा है कि नमूना संश्लेषित है, वास्तविक संयंत्र डेटा नहीं">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-tool-card-2026-12-13.png" width="100%" alt="dsh-qms-capa का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में qms_impact कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और बैच प्रभाव मूल्यांकन परिणाम (impact affected=2 recall=true; उसी टर्न में 5 वास्तविक कॉल: NCR इनटेक/डिडुप, बैच उपनाम, प्रभाव, CAPA खोलना और CAPA क्लोज़-रेडीनेस समीक्षा)">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>qms_impact</code> टूल-परिणाम का Web UI रेंडर — उसी टर्न में 5 वास्तविक कॉल क्रम से: qms_ncr (15 नमूना पंक्तियाँ → 12 नई NCR / 3 डुप्लिकेट), qms_batch_alias (L-1001 → LOT-A), qms_impact (<code>affected=2</code>, <code>recall=true</code>), qms_capa (ग्रेड A खुली) और qms_capa_effectiveness (<code>ready=false</code>, blocker state_not_verified); खुला कार्ड impact का इनपुट (NCR आईडी और स्टॉक/इन-ट्रांज़िट स्नैपशॉट) और वास्तविक आउटपुट <code>impact affected=2 recall=true</code> दिखाता है। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-qms-capa
 
@@ -321,7 +320,7 @@ pnpm run gate:sku08                                      # स्वीकृत
 pnpm run pack:check                                      # प्रकाशित tarball सामग्री की जाँच
 ```
 
-वर्तमान संस्करण `0.2.1`।
+वर्तमान संस्करण `0.2.8`।
 
 निर्देशिका लेआउट:
 
@@ -335,6 +334,8 @@ pnpm run pack:check                                      # प्रकाशि
 | `samples/quickstart/` | 15 सिंथेटिक NCR पंक्तियाँ, alias/स्नैपशॉट इनपुट और गोल्डन `expected/result.json` |
 | `docs/assets/` | README की छवियाँ |
 | `evidence/` | स्वीकृति रन के स्नैपशॉट (`sku08-*/result.json`) |
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-qms-capa-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md); इस बैच के spec / fixture / facts / एसेर्शन `00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-r/` में संग्रहीत हैं)। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से कार्यक्रम द्वारा बनती हैं (hero के लिए Pillow, संरचना चित्र के लिए हाथ से लिखा SVG) और स्क्रिप्ट दोबारा चलाई जा सकती है: `python scripts/gen-readme-assets.py` `docs/assets/dsh-qms-capa-hero-{zh,en}-{light,dark}.webp` और `docs/assets/dsh-qms-capa-flow-v5-{light,dark}.svg` को फिर से लिखती है। चित्र में केवल कमांड/लेखा टोकन हैं, इसलिए पाँचों भाषाएँ एक ही जोड़ी साझा करती हैं; पुराने `docs/assets/dsh-qms-capa-flow.svg` और `docs/assets/dsh-qms-capa-flow-{light,dark}.svg` बाहरी लिंक के लिए रखे गए हैं।
 

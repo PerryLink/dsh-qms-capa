@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-hero-en-light.webp" width="100%" alt="dsh-qms-capa: the plugin name and two value lines on the left; on the right the impact field of one NCR event — the five-field dedupe key (P1, M-1001, L-1001, D-101, 2026-03-01) beside a duplicate branch, the stock and intransit snapshot lanes converging on one verdict (affected 2, recall_hint true, evidence_sha256), and below it the CAPA A record opened while the 8D sits at d1; the footer marks the sample as synthetic, not plant data">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-tool-card-2026-12-13.png" width="100%" alt="dsh-qms-capa real tool-result card: the qms_impact call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real batch impact evaluation result (impact affected=2 recall=true; the same turn runs 5 real calls: NCR ingest/dedupe, batch alias, impact, CAPA open and the CAPA close-readiness review)">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>qms_impact</code> tool result — the same turn runs 5 real calls in order: qms_ncr (15 sample rows → 12 new NCRs / 3 duplicates), qms_batch_alias (L-1001 → LOT-A), qms_impact (<code>affected=2</code>, <code>recall=true</code>), qms_capa (grade A opened) and qms_capa_effectiveness (<code>ready=false</code>, blocker state_not_verified); the expanded card shows the impact input (the NCR id and the stock/intransit snapshots) and the real output <code>impact affected=2 recall=true</code>. The session is a fixture built from the real tool outputs and loaded by the host, not a mockup.</sub>
 
 # dsh-qms-capa
 
@@ -322,7 +321,7 @@ pnpm run gate:sku08                                      # acceptance gate (writ
 pnpm run pack:check                                      # publish tarball content check
 ```
 
-Current version `0.2.7`.
+Current version `0.2.8`.
 
 Directory layout:
 
@@ -336,6 +335,8 @@ Directory layout:
 | `samples/quickstart/` | 15 synthetic NCR rows, alias/snapshot inputs, and the golden `expected/result.json` |
 | `docs/assets/` | README images |
 | `evidence/` | Acceptance run snapshots (`sku08-*/result.json`) |
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-qms-capa-tool-card-2026-12-13.png`: the tool's genuine output on the shipped `samples/quickstart` sample was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md); this batch's specs / fixtures / facts / assertions are archived under `00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-r/`). The generated older hero, flow and demo images stay in `docs/assets/` for external links.
 
 The README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow for the hero, hand-written SVG for the structure figure) and the script can be re-run: `python scripts/gen-readme-assets.py` rewrites `docs/assets/dsh-qms-capa-hero-{zh,en}-{light,dark}.webp` and `docs/assets/dsh-qms-capa-flow-v5-{light,dark}.svg`. The structure figure carries command/bookkeeping tokens only, so all five languages share one pair; the older `docs/assets/dsh-qms-capa-flow.svg` and `docs/assets/dsh-qms-capa-flow-{light,dark}.svg` are kept on disk so old external links keep resolving.
 

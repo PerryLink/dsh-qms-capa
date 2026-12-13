@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-hero-en-light.webp" width="100%" alt="dsh-qms-capa: à esquerda o nome do plugin e duas frases de valor; à direita, o campo de impacto de um evento NCR — a chave de deduplicação de cinco campos (P1, M-1001, L-1001, D-101, 2026-03-01) ao lado do ramo de duplicados, as faixas de snapshots de estoque e em trânsito convergindo num único veredito (affected 2, recall_hint true, evidence_sha256), e abaixo o registro CAPA A aberto enquanto o 8D fica em d1; o rodapé indica que a amostra é sintética, não dados de fábrica">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-qms-capa: a chamada qms_impact expandida na interface web do DeepSeek Harness, com os argumentos de entrada e o resultado da avaliação de impacto por lote (impact affected=2 recall=true; no mesmo turno correm 5 chamadas reais: ingestão/desduplicação de NCR, alias de lote, impacto, abertura de CAPA e revisão de prontidão de fecho da CAPA)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>qms_impact</code> — no mesmo turno correm 5 chamadas reais por ordem: qms_ncr (15 linhas de amostra → 12 NCR novas / 3 duplicadas), qms_batch_alias (L-1001 → LOT-A), qms_impact (<code>affected=2</code>, <code>recall=true</code>), qms_capa (grau A aberta) e qms_capa_effectiveness (<code>ready=false</code>, bloqueio state_not_verified); o cartão aberto mostra a entrada do impact (o id do NCR e as capturas de stock/trânsito) e a saída real <code>impact affected=2 recall=true</code>. A sessão é um fixture construído a partir das saídas reais da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-qms-capa
 
@@ -319,7 +318,7 @@ pnpm run gate:sku08                                      # portão de aceitaçã
 pnpm run pack:check                                      # checagem do conteúdo do tarball publicado
 ```
 
-Versão atual `0.2.1`.
+Versão atual `0.2.8`.
 
 Layout do diretório:
 
@@ -333,6 +332,8 @@ Layout do diretório:
 | `samples/quickstart/` | 15 linhas sintéticas de NCR, entradas de alias/snapshot e o golden `expected/result.json` |
 | `docs/assets/` | Imagens do README |
 | `evidence/` | Snapshots das execuções de aceitação (`sku08-*/result.json`) |
+
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-qms-capa-tool-card-2026-12-13.png`: a saída real da ferramenta sobre a amostra incluída em `samples/quickstart` foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md); os spec / fixtures / facts / asserções deste lote estão arquivados em `00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-r/`). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas.
 
 As imagens do README são geradas por programa por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow para o hero, SVG escrito à mão para o diagrama de estrutura) e o script pode ser reexecutado: `python scripts/gen-readme-assets.py` reescreve `docs/assets/dsh-qms-capa-hero-{zh,en}-{light,dark}.webp` e `docs/assets/dsh-qms-capa-flow-v5-{light,dark}.svg`. O diagrama usa apenas tokens de comando/contabilidade, então os cinco idiomas compartilham um único par; o antigo `docs/assets/dsh-qms-capa-flow.svg` e o par `docs/assets/dsh-qms-capa-flow-{light,dark}.svg` são mantidos para que links externos antigos continuem resolvendo.
 

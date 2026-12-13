@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-hero-zh-light.webp" width="100%" alt="dsh-qms-capa 配图：左侧是插件名与两句价值；右侧是一张 NCR 事件的影响面——五字段去重键 P1/M-1001/L-1001/D-101/2026-03-01 旁标出 3 条重复，库存与途中两条快照通道汇到同一结论（affected 2、recall_hint true、evidence_sha256），下方是 CAPA A 开单与 8D 停在 d1，页脚注明样例取自 quickstart、非真实工厂数据">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-tool-card-2026-12-13.png" width="100%" alt="dsh-qms-capa 真实工具结果卡片：DeepSeek Harness Web UI 中 qms_impact 工具调用展开后的输入参数与工具真实返回的批量影响面评估结果（impact affected=2 recall=true；同一轮 5 个真实调用依次是 NCR 入库去重、批次别名、影响面、CAPA 开单与 CAPA 关闭就绪评审）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>qms_impact</code> 工具结果的真实渲染——同一轮里 5 个真实调用依次是 qms_ncr（15 行样例 → 12 条新 NCR / 3 条重复）、qms_batch_alias（L-1001 → LOT-A）、qms_impact（<code>affected=2</code>、<code>recall=true</code>）、qms_capa（A 级开单）与 qms_capa_effectiveness（<code>ready=false</code>，blocker 为 state_not_verified）；展开的卡片显示 impact 的输入（NCR 编号与库存/途中快照）与真实输出 <code>impact affected=2 recall=true</code>。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-qms-capa
 
@@ -322,7 +321,7 @@ pnpm run gate:sku08                                      # 验收门禁（写 ev
 pnpm run pack:check                                      # 发布 tarball 内容检查
 ```
 
-当前版本 `0.2.7`。
+当前版本 `0.2.8`。
 
 目录布局：
 
@@ -336,6 +335,8 @@ pnpm run pack:check                                      # 发布 tarball 内容
 | `samples/quickstart/` | 15 行合成 NCR、别名/快照输入与金标 `expected/result.json` |
 | `docs/assets/` | README 配图 |
 | `evidence/` | 验收运行快照（`sku08-*/result.json`） |
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-qms-capa-tool-card-2026-12-13.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)，本批 spec / fixture / facts / 断言归档在 `00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-r/`）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Pillow 画 hero、手写 SVG 画结构图），可重复执行：`python scripts/gen-readme-assets.py` 会重写 `docs/assets/dsh-qms-capa-hero-{zh,en}-{light,dark}.webp` 与 `docs/assets/dsh-qms-capa-flow-v5-{light,dark}.svg`。图内只有命令/记账 token，五语共用同一张结构图；旧的 `docs/assets/dsh-qms-capa-flow.svg` 与 `docs/assets/dsh-qms-capa-flow-{light,dark}.svg` 保留不删，避免外链 404。
 

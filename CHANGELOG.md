@@ -49,6 +49,12 @@
 
 ## [Unreleased]
 
+## [0.2.8] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-qms-capa-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool results are this plugin's genuine `qms_ncr` / `qms_batch_alias` / `qms_impact` / `qms_capa` / `qms_capa_effectiveness` output on `samples/quickstart/input` (12 new NCRs / 3 duplicates; L-1001 → LOT-A; impact affected=2, recall=true; CAPA grade A opened; effectiveness ready=false with blocker state_not_verified). `capture.json` (new) and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256. The five READMEs also gain the synced current-version line. Generated banner/flow/demo images stay in docs/assets. No code/API change.
+
 ## [0.2.7] - 2026-12-13
 
 ### Changed

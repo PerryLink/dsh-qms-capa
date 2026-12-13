@@ -1,0 +1,59 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-qms-capa",
+  "storyboard": [
+    "$ node samples/quickstart/run.mjs --check",
+    "$ pnpm run check"
+  ],
+  "commands": [
+    "node samples/quickstart/run.mjs --check",
+    "pnpm run check"
+  ],
+  "renderer": "scripts/gen-readme-assets.py",
+  "size": {
+    "hero": "1280x720",
+    "gif": "960x540",
+    "gifSeconds": 4
+  },
+  "illustrative": true,
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH v0.3.0-rc.1 Web UI and captured with Playwright; batch-R evidence is archived under 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-r/.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-qms-capa-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T13:26:12.930Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-qms-capa-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-r/toolview-qms-capa-20261213/session.v4.jsonl",
+      "tool": "qms_impact",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-r/spec-dsh-qms-capa.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-r/scripts/capture-real-v3.mjs <token-url-file> toolview-qms-capa-20261213 qms_impact docs/assets/dsh-qms-capa-tool-card-2026-12-13.png capture-facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"qms_impact\"]",
+        "card_state_ok": "[data-tool=\"qms_impact\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity=\"tools\"]",
+        "expand_card": "[data-tool=\"qms_impact\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "the fixture session declares 5 real tool calls (qms_ncr → qms_batch_alias → qms_impact → qms_capa → qms_capa_effectiveness); the capture expands the single [data-tool=\"qms_impact\"] card",
+        "card data-state == \"ok\" (data-variant \"others\")",
+        "card innerText contains \"qms_impact\" and the real snapshot input (stock LOT-A / L-2002 / L-3003, intransit LOT-A)",
+        "output section is the tool's real render() text: \"impact affected=2 recall=true\"",
+        "the same fixture session contains the real outputs \"NCR 12 new / 3 dup\", \"L-1001 -> LOT-A\", \"CAPA ... A opened\" and \"CAPA ... ready=false\"",
+        "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+      ],
+      "image_sha256": "f3a741d5215bf3a8f505fa60a0da2f13729feebd83e881bc6bb0310afbedd4f0",
+      "image_bytes": 103779,
+      "alt": "dsh-qms-capa real tool-result card: the qms_impact call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real batch impact evaluation result (impact affected=2 recall=true; the same turn runs 5 real calls: NCR ingest/dedupe, batch alias, impact, CAPA open and the CAPA close-readiness review)",
+      "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the qms_impact tool result from a fixture session built with the plugin's real outputs — ingest stores 12 new NCRs and reports 3 duplicates, the batch alias resolves L-1001 to LOT-A, the impact evaluation reports affected=2 with recall=true on the stock/intransit snapshots, a grade-A CAPA is opened, and its close-readiness review reports ready=false (blocker state_not_verified). Not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-qms-capa-tool-card-2026-12-13.png"
+}

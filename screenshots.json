@@ -33,5 +33,35 @@
     "alt": "dsh-qms-capa second capability run",
     "caption": "Illustrative mockup: rendered from command: node --test test/capa-effectiveness.test.mjs — 4 tests passed, 0 failed (CAPA close-readiness: state gate, overdue and recurrence blockers (ISO 9001 10.2).) Run 2026-11-01; rendered from the captured terminal output.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-qms-capa-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-qms-capa real tool-result card: the qms_impact call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real batch impact evaluation result (impact affected=2 recall=true; the same turn runs 5 real calls: NCR ingest/dedupe, batch alias, impact, CAPA open and the CAPA close-readiness review)",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the qms_impact tool result from a fixture session built with the plugin's real outputs — ingest stores 12 new NCRs and reports 3 duplicates, the batch alias resolves L-1001 to LOT-A, the impact evaluation reports affected=2 with recall=true on the stock/intransit snapshots, a grade-A CAPA is opened, and its close-readiness review reports ready=false (blocker state_not_verified). Not a mockup.",
+    "real": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T13:26:12.930Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-r/toolview-qms-capa-20261213/session.v4.jsonl",
+    "session_id": "toolview-qms-capa-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-r/scripts/capture-real-v3.mjs <token-url-file> toolview-qms-capa-20261213 qms_impact docs/assets/dsh-qms-capa-tool-card-2026-12-13.png capture-facts.json",
+    "selectors": {
+      "tool_card": "[data-tool=\"qms_impact\"]",
+      "card_state_ok": "[data-tool=\"qms_impact\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity=\"tools\"]",
+      "expand_card": "[data-tool=\"qms_impact\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares 5 real tool calls (qms_ncr → qms_batch_alias → qms_impact → qms_capa → qms_capa_effectiveness); the capture expands the single [data-tool=\"qms_impact\"] card",
+      "card data-state == \"ok\" (data-variant \"others\")",
+      "card innerText contains \"qms_impact\" and the real snapshot input (stock LOT-A / L-2002 / L-3003, intransit LOT-A)",
+      "output section is the tool's real render() text: \"impact affected=2 recall=true\"",
+      "the same fixture session contains the real outputs \"NCR 12 new / 3 dup\", \"L-1001 -> LOT-A\", \"CAPA ... A opened\" and \"CAPA ... ready=false\"",
+      "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+    ],
+    "image_sha256": "f3a741d5215bf3a8f505fa60a0da2f13729feebd83e881bc6bb0310afbedd4f0",
+    "image_bytes": 103779
   }
 ]
