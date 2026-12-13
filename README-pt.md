@@ -48,7 +48,7 @@ dsh plugin --profile <name> add dsh-qms-capa
 
 **Entrada**: CSV UTF-8 com o cabeçalho fixo `plant,material,lot,defect_code,found_date,quantity,source,recurrence_of`; datas no formato `YYYY-MM-DD`. Projetado para lotes de até cerca de 1 MB (a amostra incluída tem 15 linhas, aproximadamente 1 KB). Exporte do MES ou do Excel e salve como CSV; o arquivo de origem nunca é modificado.
 
-**Saída**: um resumo no terminal (linhas lidas, novos NCRs, duplicados, resolução de alias, lotes afetados, estado da CAPA/8D) mais registros no armazenamento em `$DSH_HOME/storages/qms/` (tabelas separadas de NCR/CAPA/8D); os arquivos de origem não são tocados. O arquivo-ouro da amostra é `samples/quickstart/expected/result.json`, produzido por uma execução real.
+**Saída**: um resumo no terminal (linhas lidas, novos NCRs, duplicados, resolução de alias, lotes afetados, estado da CAPA/8D) mais registros no armazenamento em `$DSH_HOME/storages/qms/` (tabelas separadas de NCR/CAPA/8D); os arquivos de origem não são tocados. O arquivo-ouro da amostra é `samples/quickstart/expected/result.json`, produzido por uma mockup ilustrativo (saída real renderizada).
 
 No DSH você pode simplesmente dizer:
 
@@ -161,7 +161,7 @@ O registro de aceitação está em `ACCEPTANCE.csv`: todas as 9 verificações p
 
 ![Saída real de terminal do quickstart do dsh-qms-capa: 15 linhas sintéticas de NCR → 12 novas / 3 duplicadas, alias L-1001 → LOT-A, uma CAPA de grau A aberta e o 8D em D1](https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/quickstart.png)
 
-*Capturada da execução real de `node samples/quickstart/run.mjs --check` (2026-11-02); o conteúdo confere com o arquivo-ouro.*
+*Capturada da mockup ilustrativo (saída real renderizada) de `node samples/quickstart/run.mjs --check` (2026-11-02); o conteúdo confere com o arquivo-ouro.*
 
 ## Configuração
 

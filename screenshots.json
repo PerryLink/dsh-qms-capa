@@ -3,31 +3,35 @@
     "path": "docs/assets/quickstart.png",
     "kind": "quickstart",
     "alt": "dsh-qms-capa quickstart terminal output",
-    "caption": "Real command: node samples/quickstart/run.mjs --check — synthetic NCR batch, 15 rows in / 12 new / 3 duplicates, lot alias L-1001 -> LOT-A, CAPA + 8D opened. Rendered from the captured terminal output.",
+    "caption": "Illustrative mockup: rendered from command: node samples/quickstart/run.mjs --check — synthetic NCR batch, 15 rows in / 12 new / 3 duplicates, lot alias L-1001 -> LOT-A, CAPA + 8D opened. Rendered from the captured terminal output.",
     "command": "node samples/quickstart/run.mjs --check",
     "run_at": "2026-11-02T12:35:05Z",
     "output_sha256": "5ffd9326658ca3e735aa47da665f253071613d931e1ab469420032222b443e0d",
     "output_path": "samples/quickstart/expected/result.json",
     "log": "docs/assets/quickstart.log",
     "log_sha256": "b248370d7089c739352a7af0a732915722746102f8020baa9695a1103631daa9",
-    "image_sha256": "4cd25be1973e022ab8122820a6ea32ae8aab2f4a620e1569846f358a9f1c7a11"
+    "image_sha256": "4cd25be1973e022ab8122820a6ea32ae8aab2f4a620e1569846f358a9f1c7a11",
+    "illustrative": true
   },
   {
     "path": "docs/assets/dsh-qms-capa-capability.png",
     "kind": "capability",
     "alt": "dsh-qms-capa real test run",
-    "caption": "Real command: node --test test/eightd-check.test.mjs — 3 tests passed, 0 failed (8D D1-D8 completeness and ready-to-close verdict). Run 2026-11-01; the image is rendered from the captured terminal output."
+    "caption": "Illustrative mockup: rendered from command: node --test test/eightd-check.test.mjs — 3 tests passed, 0 failed (8D D1-D8 completeness and ready-to-close verdict). Run 2026-11-01; the image is rendered from the captured terminal output.",
+    "illustrative": true
   },
   {
     "path": "docs/assets/dsh-qms-capa-flow.svg",
     "kind": "flow",
     "alt": "dsh-qms-capa flow diagram",
-    "caption": "Pipeline diagram, schematic not test evidence."
+    "caption": "Illustrative mockup: Pipeline diagram, schematic not test evidence.",
+    "illustrative": true
   },
   {
     "path": "docs/assets/dsh-qms-capa-capability2.png",
     "kind": "capability",
     "alt": "dsh-qms-capa second capability run",
-    "caption": "Real command: node --test test/capa-effectiveness.test.mjs — 4 tests passed, 0 failed (CAPA close-readiness: state gate, overdue and recurrence blockers (ISO 9001 10.2).) Run 2026-11-01; rendered from the captured terminal output."
+    "caption": "Illustrative mockup: rendered from command: node --test test/capa-effectiveness.test.mjs — 4 tests passed, 0 failed (CAPA close-readiness: state gate, overdue and recurrence blockers (ISO 9001 10.2).) Run 2026-11-01; rendered from the captured terminal output.",
+    "illustrative": true
   }
 ]

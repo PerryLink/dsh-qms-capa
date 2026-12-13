@@ -48,7 +48,7 @@ dsh plugin --profile <name> add dsh-qms-capa
 
 **Entrada**: CSV UTF-8 con la cabecera fija `plant,material,lot,defect_code,found_date,quantity,source,recurrence_of`; las fechas usan `YYYY-MM-DD`. Está pensado para lotes de hasta ~1 MB (la muestra incluida tiene 15 filas, unos 1 KB). Exporta desde MES o Excel y guarda como CSV; el archivo original nunca se modifica.
 
-**Salida**: un resumen de terminal (filas leídas, NCR nuevas, duplicados, resolución de alias, lotes afectados, estado de CAPA/8D) y registros en `$DSH_HOME/storages/qms/` (tablas separadas de NCR/CAPA/8D); los archivos originales no se tocan. El archivo dorado de la muestra es `samples/quickstart/expected/result.json`, producido por una ejecución real.
+**Salida**: un resumen de terminal (filas leídas, NCR nuevas, duplicados, resolución de alias, lotes afectados, estado de CAPA/8D) y registros en `$DSH_HOME/storages/qms/` (tablas separadas de NCR/CAPA/8D); los archivos originales no se tocan. El archivo dorado de la muestra es `samples/quickstart/expected/result.json`, producido por una mockup ilustrativo (salida real renderizada).
 
 En DSH puedes decir directamente:
 

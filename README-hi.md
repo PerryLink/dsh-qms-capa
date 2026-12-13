@@ -157,6 +157,8 @@ R0 = केवल पढ़ना; R1 = केवल स्थानीय `qms`
 
 ![dsh-qms-capa का असली टर्मिनल आउटपुट, एनिमेटेड: 15 सिंथेटिक NCR पंक्तियाँ → 12 नई / 3 डुप्लिकेट, alias L-1001 → LOT-A, ग्रेड-A CAPA खुली और 8D D1 पर](https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-demo.gif)
 
+*इलस्ट्रेटिव मॉकअप — वास्तविक कमांड आउटपुट से रेंडर किए गए फ़्रेम; यह स्क्रीनशॉट नहीं है।*
+
 *उसी असली कमांड का एनिमेटेड टर्मिनल रीप्ले (2026-11-21 को `node samples/quickstart/run.mjs` दोबारा चलाया गया; आउटपुट गोल्डन फ़ाइल से मेल खाता है)।*
 
 ![dsh-qms-capa quickstart का वास्तविक टर्मिनल आउटपुट: 15 सिंथेटिक NCR पंक्तियाँ → 12 नई / 3 डुप्लिकेट, alias L-1001 → LOT-A, ग्रेड-A CAPA खुली और 8D D1 पर](https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/quickstart.png)

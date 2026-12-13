@@ -155,11 +155,13 @@ The acceptance record lives in `ACCEPTANCE.csv`: all 9 public/synthetic checks a
 | SKU-08-A08 | CAPA effectiveness review | 1 | 1 | true | public/synthetic | false |
 | PS1-QS01 | Quickstart sample matches the golden file | 1/1 | 1 | true | synthetic/quickstart | true |
 
-![dsh-qms-capa quickstart real terminal output, animated: 15 synthetic NCR rows → 12 new / 3 duplicates, alias L-1001 → LOT-A, a grade-A CAPA opened and the 8D at D1](https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-demo.gif)
+![dsh-qms-capa quickstart illustrative terminal-output render, animated: 15 synthetic NCR rows → 12 new / 3 duplicates, alias L-1001 → LOT-A, a grade-A CAPA opened and the 8D at D1](https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-demo.gif)
+
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
 
 *Animated terminal replay of the same real command (re-ran `node samples/quickstart/run.mjs` on 2026-11-21; output matches the golden file).*
 
-![dsh-qms-capa quickstart real terminal output: 15 synthetic NCR rows → 12 new / 3 duplicates, alias L-1001 → LOT-A, a grade-A CAPA opened and the 8D at D1](https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/quickstart.png)
+![dsh-qms-capa quickstart illustrative terminal-output render: 15 synthetic NCR rows → 12 new / 3 duplicates, alias L-1001 → LOT-A, a grade-A CAPA opened and the 8D at D1](https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/quickstart.png)
 
 *Captured from the real `node samples/quickstart/run.mjs --check` terminal run (2026-11-02); the content matches the golden file.*
 
@@ -320,7 +322,7 @@ pnpm run gate:sku08                                      # acceptance gate (writ
 pnpm run pack:check                                      # publish tarball content check
 ```
 
-Current version `0.2.6`.
+Current version `0.2.7`.
 
 Directory layout:
 

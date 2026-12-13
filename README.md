@@ -157,6 +157,8 @@ R0 = 只读；R1 = 只写本机 storage 域 `qms`，从不联网。
 
 ![dsh-qms-capa quickstart 真实运行输出的终端动图：15 行合成 NCR → 12 新增 / 3 重复，别名 L-1001 → LOT-A，CAPA 等级 A 开单、8D 停在 D1](https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-demo.gif)
 
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
+
 *动图是同一条真实命令的终端回放（2026-11-21 复跑 `node samples/quickstart/run.mjs`，输出与金标一致）。*
 
 ![dsh-qms-capa quickstart 真实运行输出：15 行合成 NCR → 12 新增 / 3 重复，别名 L-1001 → LOT-A，CAPA A 开单、8D 停在 D1](https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/quickstart.png)
@@ -320,7 +322,7 @@ pnpm run gate:sku08                                      # 验收门禁（写 ev
 pnpm run pack:check                                      # 发布 tarball 内容检查
 ```
 
-当前版本 `0.2.6`。
+当前版本 `0.2.7`。
 
 目录布局：
 
