@@ -15,10 +15,10 @@
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1--rc.3%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-qms-capa?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-qms-capa)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-qms-capa/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-qms-capa/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%E2%89%A524.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#兼容性)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#兼容性)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-qms-capa?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-qms-capa/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-qms-capa?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-qms-capa)
@@ -36,7 +36,7 @@ dsh plugin --profile <name> add dsh-qms-capa
 
 ## 它是什么
 
-`dsh-qms-capa` 在 DeepSeek Harness 里跑一条纯本地的质量事件流水线：把 NCR 不良记录去重入库（判据是 `plant`+`material`+`lot`+`defect_code`+`found_date` 五字段完全相同），把批次别名解析到正式批号，对照库存/途中快照评估影响面，再开出 CAPA 或 8D 并按状态推进。工具名就是稳定 API（`qms_*`），按「入库 → 别名 → 影响面 → CAPA/8D → 复核」调用即可。输入与输出都留在本机，没有联网请求，也没有模型调用。
+`dsh-qms-capa` 在 DeepSeek Harness 里跑一条纯本地的质量事件流水线：把 NCR 不良记录去重入库（判据是 `plant`+`material`+`lot`+`defect_code`+`found_date` 五字段规范化（trim/折叠空白/小写）后相同），把批次别名解析到正式批号，对照库存/途中快照评估影响面，再开出 CAPA 或 8D 并按状态推进。工具名就是稳定 API（`qms_*`），按「入库 → 别名 → 影响面 → CAPA/8D → 复核」调用即可。输入与输出都留在本机，没有联网请求，也没有模型调用。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-flow-v5-dark.svg">
@@ -174,7 +174,7 @@ R0 = 只读；R1 = 只写本机 storage 域 `qms`，从不联网。
 | 数据根目录 | `$DSH_HOME/storages/qms/` | storage domain `qms` 的落点，由宿主的 storage 栈决定 |
 | 宿主服务 | 必需 | `inject = ['tools', 'storageDomain']`；bare profile 不组合 storage 时不会 apply |
 | CSV 表头 | 固定八列 | `plant,material,lot,defect_code,found_date,quantity,source,recurrence_of`；日期 `YYYY-MM-DD` |
-| 去重判据 | 五字段 | `plant+material+lot+defect_code+found_date` 完全相同即视为重复 |
+| 去重判据 | 五字段 | `plant+material+lot+defect_code+found_date` 规范化后相同即视为重复 |
 | CAPA 到期日 | A=7 / B=14 / C=30 天 | `open`/`classify` 时按等级计算 `due_date` |
 | 8D 推进门槛 | 当前 discipline 至少 10 字 | 证据不足 10 字时拒绝推进（`E_QMS_EVIDENCE_MISSING`） |
 | 单批规模 | 建议 ≤ 1 MB | 自带样例 15 行约 1 KB；大文件请分批 |
@@ -221,7 +221,7 @@ R0 = 只读；R1 = 只写本机 storage 域 `qms`，从不联网。
 <details>
 <summary>重复单是怎么判的？为什么我改了数量没生效？</summary>
 
-判据是 `plant`+`material`+`lot`+`defect_code`+`found_date` 五字段完全相同。重复行只返回已有 `ncr_id`，不会覆盖原记录，所以改数量再导入不会生效；要改数量请在原记录上更新，或换一个 `found_date` 再导入。这也是 `E_QMS_NCR_DUPLICATE` 的下一步提示。
+判据是 `plant`+`material`+`lot`+`defect_code`+`found_date` 五字段规范化（trim/折叠空白/小写）后相同。重复行只返回已有 `ncr_id`，不会覆盖原记录，所以改数量再导入不会生效；要改数量请在原记录上更新，或换一个 `found_date` 再导入。这也是 `E_QMS_NCR_DUPLICATE` 的下一步提示。
 
 </details>
 
@@ -284,7 +284,7 @@ R0 = 只读；R1 = 只写本机 storage 域 `qms`，从不联网。
 
 | 维度 | 状态 |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0`（`package.json` 的 `engines.dsh`；开发与测试依赖固定在 `0.2.1-rc.3` 线） |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0`（`package.json` 的 `engines.dsh`；开发与测试依赖固定在 `0.2.1-rc.3` 线） |
 | Node | `>=24.9.0 <25` |
 | 工具名 | 0.2.1 起为 `qms_*`（下划线）；0.1.x 的点号名已移除——provider 对 `tools[].name` 校验 `^[a-zA-Z0-9_-]+$`，点号会让整个 tools 数组被拒 |
 | 宿主服务 | 需组合 `tools` 与 `storageDomain`（见 `src/plugin/index.ts` 的 `inject`） |

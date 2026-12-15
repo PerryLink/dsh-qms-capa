@@ -15,10 +15,10 @@ Un plugin local de eventos de calidad para DeepSeek Harness: lee un libro CSV co
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1--rc.3%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
 [![npm](https://img.shields.io/npm/v/dsh-qms-capa?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-qms-capa)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-qms-capa/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-qms-capa/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%E2%89%A524.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-qms-capa?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-qms-capa/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-qms-capa?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-qms-capa)
@@ -172,7 +172,7 @@ Este plugin no tiene campos `Config` de Schemastery; `cordis.patch.yml` solo ins
 | Raíz de datos | `$DSH_HOME/storages/qms/` | Dónde vive el dominio `qms`; lo decide la pila de almacenamiento del host |
 | Servicios del host | obligatorios | `inject = ['tools', 'storageDomain']`; un perfil bare sin storage nunca se aplica |
 | Cabecera CSV | fija, ocho columnas | `plant,material,lot,defect_code,found_date,quantity,source,recurrence_of`; fechas `YYYY-MM-DD` |
-| Clave de deduplicación | cinco campos | `plant+material+lot+defect_code+found_date` idénticos significa duplicado |
+| Clave de deduplicación | cinco campos | `plant+material+lot+defect_code+found_date` idénticos tras normalizar (trim, espacios, minúsculas) significa duplicado |
 | Vencimiento CAPA | A=7 / B=14 / C=30 días | `open`/`classify` calcula `due_date` según el grado |
 | Puerta de avance 8D | disciplina actual no vacía | Avanzar sin evidencia en el paso actual se rechaza (`E_QMS_STEP_ILLEGAL`) |
 | Tamaño de lote | ~1 MB recomendado | La muestra incluida tiene 15 filas, unos 1 KB; divide archivos mayores |
@@ -281,7 +281,7 @@ Verificado contra el código (`src/plugin/index.ts`, `src/plugin/tools.ts`, `src
 
 | Superficie | Estado |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0` (`engines.dsh` de `package.json`; las dependencias de desarrollo y prueba están fijadas a la línea `0.2.1-rc.3`) |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` (`engines.dsh` de `package.json`; las dependencias de desarrollo y prueba están fijadas a la línea `0.2.1-rc.3`) |
 | Node | `>=24.9.0 <25` |
 | Nombres de herramienta | `qms_*` (guion bajo) desde 0.2.1; los nombres con punto de 0.1.x se eliminan porque el proveedor valida `tools[].name` con `^[a-zA-Z0-9_-]+$` y un punto rechaza todo el array de tools |
 | Servicios del host | Requiere `tools` y `storageDomain` (ver `inject` en `src/plugin/index.ts`) |

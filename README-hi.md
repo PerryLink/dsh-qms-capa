@@ -15,10 +15,10 @@ DeepSeek Harness के लिए स्थानीय गुणवत्ता
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1--rc.3%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#अनुकूलता)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#अनुकूलता)
 [![npm](https://img.shields.io/npm/v/dsh-qms-capa?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-qms-capa)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-qms-capa/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-qms-capa/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%E2%89%A524.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#अनुकूलता)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#अनुकूलता)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-qms-capa?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-qms-capa/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-qms-capa?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-qms-capa)
@@ -174,7 +174,7 @@ R0 = केवल पढ़ना; R1 = केवल स्थानीय `qms`
 | डेटा रूट | `$DSH_HOME/storages/qms/` | `qms` स्टोरेज डोमेन कहाँ रहता है; होस्ट स्टोरेज स्टैक तय करता है |
 | होस्ट सेवाएँ | आवश्यक | `inject = ['tools', 'storageDomain']`; स्टोरेज के बिना सादी प्रोफ़ाइल लागू नहीं होगी |
 | CSV हेडर | निश्चित, आठ कॉलम | `plant,material,lot,defect_code,found_date,quantity,source,recurrence_of`; तारीखें `YYYY-MM-DD` |
-| डुप्लिकेट कुंजी | पाँच फ़ील्ड | `plant+material+lot+defect_code+found_date` समान हों तो डुप्लिकेट |
+| डुप्लिकेट कुंजी | पाँच फ़ील्ड | `plant+material+lot+defect_code+found_date` सामान्यीकरण (trim/रिक्ति/लोअरकेस) के बाद समान हों तो डुप्लिकेट |
 | CAPA देय तिथि | A=7 / B=14 / C=30 दिन | `open`/`classify` ग्रेड से `due_date` गिनता है |
 | 8D आगे बढ़ने का द्वार | वर्तमान discipline खाली न हो | वर्तमान चरण के साक्ष्य के बिना आगे बढ़ाना अस्वीकार (`E_QMS_STEP_ILLEGAL`) |
 | बैच आकार | ~1 MB अनुशंसित | साथ दी गई नमूना 15 पंक्तियाँ, लगभग 1 KB; बड़ी फ़ाइलें बाँटें |
@@ -283,7 +283,7 @@ R0 = केवल पढ़ना; R1 = केवल स्थानीय `qms`
 
 | सतह | स्थिति |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0` (`package.json` का `engines.dsh`; विकास और परीक्षण निर्भरताएँ `0.2.1-rc.3` लाइन पर पिन हैं) |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` (`package.json` का `engines.dsh`; विकास और परीक्षण निर्भरताएँ `0.2.1-rc.3` लाइन पर पिन हैं) |
 | Node | `>=24.9.0 <25` |
 | टूल नाम | 0.2.1 से `qms_*` (अंडरस्कोर); 0.1.x के डॉट-वाले नाम हटा दिए गए क्योंकि provider `tools[].name` को `^[a-zA-Z0-9_-]+$` से जाँचता है और डॉट पूरे tools array को अस्वीकार कर देता है |
 | होस्ट सेवाएँ | `tools` और `storageDomain` दोनों चाहिए (`src/plugin/index.ts` का `inject` देखें) |

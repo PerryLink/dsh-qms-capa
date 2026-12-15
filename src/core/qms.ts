@@ -13,5 +13,5 @@ const QMS_HUMAN:Record<QmsErrorCode,{text:string;next:string}>={
 /** `human sentence（E_CODE）｜Next: one action` — the only text shown to end users. */
 export function qmsErrorMessage(code:QmsErrorCode,text?:string){const h=QMS_HUMAN[code];return `${text??h.text}（${code}）｜下一步：${h.next}`}
 export class QmsError extends Error{readonly code:QmsErrorCode;constructor(code:QmsErrorCode,text?:string){super(qmsErrorMessage(code,text));this.name='QmsError';this.code=code}}
-export function dedupeKey(n:{plant:string;material:string;lot:string;defect_code:string;found_date:string}){return [n.plant,n.material,n.lot,n.defect_code,n.found_date].join('|')}
+export function dedupeKey(n:{plant:string;material:string;lot:string;defect_code:string;found_date:string}){const norm=(v:string)=>v.trim().replace(/\s+/gu,' ').toLowerCase();return JSON.stringify([norm(n.plant),norm(n.material),norm(n.lot),norm(n.defect_code),norm(n.found_date)])}
 export function validateNcr(n:any){for(const k of ['plant','material','lot','defect_code','found_date']){if(typeof n?.[k]!=='string'||!n[k].trim())throw new QmsError('E_QMS_NCR_FIELD_MISSING',`NCR 记录缺少 ${k} 字段`)}}

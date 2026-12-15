@@ -15,10 +15,10 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1--rc.3%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
 [![npm](https://img.shields.io/npm/v/dsh-qms-capa?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-qms-capa)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-qms-capa/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-qms-capa/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%E2%89%A524.9%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibility)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibility)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-qms-capa?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-qms-capa/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-qms-capa?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-qms-capa)
@@ -36,7 +36,7 @@ dsh plugin --profile <name> add dsh-qms-capa
 
 ## What it is
 
-`dsh-qms-capa` runs a fully local quality-event pipeline inside DeepSeek Harness: it deduplicates NCR rows into the store (the key is `plant`+`material`+`lot`+`defect_code`+`found_date` being identical), resolves batch aliases to canonical lots, evaluates the affected surface against stock and in-transit snapshots, then opens a CAPA or an 8D and advances it through its states. Tool names are the stable API (`qms_*`): call them as ingest → alias → impact → CAPA/8D → review. Input and output stay on the machine; there are no network requests and no model calls.
+`dsh-qms-capa` runs a fully local quality-event pipeline inside DeepSeek Harness: it deduplicates NCR rows into the store (the key is `plant`+`material`+`lot`+`defect_code`+`found_date` being identical after trim/collapse/lower-case normalization), resolves batch aliases to canonical lots, evaluates the affected surface against stock and in-transit snapshots, then opens a CAPA or an 8D and advances it through its states. Tool names are the stable API (`qms_*`): call them as ingest → alias → impact → CAPA/8D → review. Input and output stay on the machine; there are no network requests and no model calls.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-qms-capa/main/docs/assets/dsh-qms-capa-flow-v5-dark.svg">
@@ -174,7 +174,7 @@ This plugin has no Schemastery `Config` fields; `cordis.patch.yml` only inserts 
 | Data root | `$DSH_HOME/storages/qms/` | Where the `qms` storage domain lives; decided by the host storage stack |
 | Host services | required | `inject = ['tools', 'storageDomain']`; a bare profile without storage never applies |
 | CSV header | fixed, eight columns | `plant,material,lot,defect_code,found_date,quantity,source,recurrence_of`; dates are `YYYY-MM-DD` |
-| Dedupe key | five fields | `plant+material+lot+defect_code+found_date` identical means duplicate |
+| Dedupe key | five fields | `plant+material+lot+defect_code+found_date` identical after normalization means duplicate |
 | CAPA due date | A=7 / B=14 / C=30 days | `open`/`classify` computes `due_date` from the grade |
 | 8D advance gate | current discipline at least 10 characters | Advancing with fewer than 10 characters of evidence for the current step is refused (`E_QMS_EVIDENCE_MISSING`) |
 | Batch size | ~1 MB recommended | The bundled sample is 15 rows, about 1 KB; split larger files |
@@ -221,7 +221,7 @@ Store records go into the `qms` storage domain, default root `$DSH_HOME/storages
 <details>
 <summary>How are duplicates detected? Why did my quantity change not take effect?</summary>
 
-The key is `plant`+`material`+`lot`+`defect_code`+`found_date` being identical. A duplicate returns the existing `ncr_id` and never overwrites the record, so re-importing with a new quantity does nothing; update the original record or change `found_date` and import again. That is also the "next action" in `E_QMS_NCR_DUPLICATE`.
+The key is `plant`+`material`+`lot`+`defect_code`+`found_date` being identical after trim/collapse/lower-case normalization. A duplicate returns the existing `ncr_id` and never overwrites the record, so re-importing with a new quantity does nothing; update the original record or change `found_date` and import again. That is also the "next action" in `E_QMS_NCR_DUPLICATE`.
 
 </details>
 
@@ -284,7 +284,7 @@ Checked against the source (`src/plugin/index.ts`, `src/plugin/tools.ts`, `src/p
 
 | Surface | Status |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0` (`package.json` `engines.dsh`; development and test dependencies are pinned to the `0.2.1-rc.3` line) |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` (`package.json` `engines.dsh`; development and test dependencies are pinned to the `0.2.1-rc.3` line) |
 | Node | `>=24.9.0 <25` |
 | Tool names | `qms_*` (underscores) since 0.2.1; the 0.1.x dotted names are removed because the provider validates `tools[].name` against `^[a-zA-Z0-9_-]+$` and one dot rejects the whole tools array |
 | Host services | Requires both `tools` and `storageDomain` (see `inject` in `src/plugin/index.ts`) |

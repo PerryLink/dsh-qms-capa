@@ -43,6 +43,14 @@ test('a verified CAPA without evidence is not closeable', async () => {
   assert.ok(r.blockers.includes('verification_missing'))
 })
 
+test('a CAPA due today is not overdue yet', async () => {
+  const today = new Date().toISOString().slice(0, 10)
+  const by = await setup({ state: 'opened', dueDate: today })
+  const r = await by['qms_capa_effectiveness'].execute({ capa_id: 'C1' }, { callId: 'c' })
+  assert.equal(r.overdue, false)
+  assert.equal(r.blockers.includes('overdue'), false)
+})
+
 test('a zero-evidence closed CAPA is not closeable', async () => {
   const by = await setup({ state: 'closed', evidence: false })
   const r = await by['qms_capa_effectiveness'].execute({ capa_id: 'C1' }, { callId: 'c' })
