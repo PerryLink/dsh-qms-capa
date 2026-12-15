@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased]
+
+## [0.2.9] - 2026-12-15
+
+### Fixed
+
+- Release 0.2.9: bumped package/docs version and refreshed the five-language README npm-lag comments to point at 0.2.9; published as GitHub Release while the npm channel remains pending.
+- Security, correctness, documentation, and DSH 0.3.x compatibility fixes from the 2026-12-14 audit are included in this release.
+
 ## [0.2.0] — 2026-11-13
 
 ### Breaking
@@ -46,12 +55,6 @@
 ### Added
 
 - `qms_capa_effectiveness`: close-readiness review for a CAPA — state gate, overdue flag and a recurrence blocker when the NCR is a repeat, per ISO 9001:2015 10.2's effectiveness expectation. Verified by `node --test test/*.test.mjs` (13/13).
-
-## [Unreleased]
-
-### Fixed
-
-- Docs: the five-language README npm channel line no longer claims `0.2.1` was published; it now states the npm release lag: registry latest=0.2.2 (as of 2026-12-14), local version 0.2.8 published as a GitHub Release, npm channel follow-up pending. No code/API change.
 
 ## [0.2.8] - 2026-12-13
 

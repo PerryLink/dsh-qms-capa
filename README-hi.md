@@ -58,7 +58,7 @@ DSH में आप सीधे कह सकते हैं:
 1. **इंस्टॉल करें** (एक चैनल चुनें; npm अनुशंसित है):
 
    ```sh
-   # npm (अनुशंसित; npm प्रकाशन विलंब: registry latest=0.2.2 (2026-12-14 तक); स्थानीय संस्करण 0.2.8 GitHub Release के रूप में प्रकाशित है, npm चैनल बहाल होने पर आगे बढ़ाया जाएगा)
+   # npm (अनुशंसित; npm प्रकाशन विलंब: registry latest=0.2.2 (2026-12-14 तक); स्थानीय संस्करण 0.2.9 GitHub Release के रूप में प्रकाशित है, npm चैनल बहाल होने पर आगे बढ़ाया जाएगा)
    dsh plugin --profile <name> add dsh-qms-capa
    # git चैनल (main का अनुसरण; lib/ बिल्ड आर्टिफ़ैक्ट है और रेपो में नहीं है, इसलिए checkout में पहले pnpm install && pnpm build चलाएँ)
    dsh plugin --profile <name> add github:PerryLink/dsh-qms-capa
@@ -320,7 +320,7 @@ pnpm run gate:sku08                                      # स्वीकृत
 pnpm run pack:check                                      # प्रकाशित tarball सामग्री की जाँच
 ```
 
-वर्तमान संस्करण `0.2.8`।
+वर्तमान संस्करण `0.2.9`।
 
 निर्देशिका लेआउट:
 
