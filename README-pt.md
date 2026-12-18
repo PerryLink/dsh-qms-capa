@@ -10,7 +10,7 @@
 
 Um plugin local de eventos de qualidade para o DeepSeek Harness: lê um livro CSV com cabeçalho fixo, deduplica linhas, resolve alias de lotes, avalia o impacto em estoque e em trânsito e avança o estado de CAPA e D1–D8 — sem rede, sem chamadas ao modelo.
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -58,7 +58,7 @@ No DSH você pode simplesmente dizer:
 1. **Instalar** (escolha um canal; npm é o recomendado):
 
    ```sh
-   # npm (recomendado; atraso de publicação no npm: latest do registry=0.2.2 (em 2026-12-14); a versão local 0.2.9 está publicada como GitHub Release, pendente da recuperação do canal npm)
+   # npm (recomendado; atraso de publicação no npm: latest do registry=0.2.2 (em 2026-12-14); a versão local 0.2.10 está publicada como GitHub Release, pendente da recuperação do canal npm)
    dsh plugin --profile <name> add dsh-qms-capa
    # canal git (segue a main; lib/ é artefato de build e não entra no repositório, então rode pnpm install && pnpm build no checkout primeiro)
    dsh plugin --profile <name> add github:PerryLink/dsh-qms-capa
@@ -318,7 +318,7 @@ pnpm run gate:sku08                                      # portão de aceitaçã
 pnpm run pack:check                                      # checagem do conteúdo do tarball publicado
 ```
 
-Versão atual `0.2.9`.
+Versão atual `0.2.10`.
 
 Layout do diretório:
 
