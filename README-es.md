@@ -58,7 +58,7 @@ En DSH puedes decir directamente:
 1. **Instala** (elige un canal; npm es el recomendado):
 
    ```sh
-   # npm (recomendado; retraso de publicación en npm: latest del registry=0.2.2 (a 2026-12-14); la versión local 0.2.10 está publicada como GitHub Release, pendiente de la recuperación del canal npm)
+   # npm (recomendado; retraso de publicación en npm: latest del registry=0.2.2 (a 2026-12-14); la versión local 0.2.11 está publicada como GitHub Release, pendiente de la recuperación del canal npm)
    dsh plugin --profile <name> add dsh-qms-capa
    # canal git (sigue main; lib/ es un artefacto de build y no está en el repo: ejecuta antes pnpm install && pnpm build en el checkout)
    dsh plugin --profile <name> add github:PerryLink/dsh-qms-capa
@@ -318,7 +318,7 @@ pnpm run gate:sku08                                      # puerta de aceptación
 pnpm run pack:check                                      # comprobación del tarball de publicación
 ```
 
-Versión actual `0.2.10`.
+Versión actual `0.2.11`.
 
 Estructura de directorios:
 
