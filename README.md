@@ -5,7 +5,7 @@
 [English](README-en.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · 仅本地 `qms` 存储域、无网络请求、无模型调用
+DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · 仅本地 `qms` 存储域、无网络请求、无模型调用
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -88,7 +88,7 @@ NCR CSV 经 `qms_ncr` 去重写入本地 `qms` 存储域后，经 `qms_batch_ali
 
 | 维度 | 要求 |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` |
+| DeepSeek Harness | `>=0.3.0-rc.4 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | 宿主服务依赖 | `tools`、`storageDomain` |
 | 运行时依赖 | `fflate 0.8.3`、`zod 4.6.6` |

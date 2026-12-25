@@ -5,7 +5,7 @@
 [中文](README.md) | [English](README-en.md) | Português
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Local `qms` storage domain only, no network calls, no model calls
+DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · Local `qms` storage domain only, no network calls, no model calls
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -88,7 +88,7 @@ Nenhuma chave de configuração Schemastery é necessária. O armazenamento fica
 
 | Dimensão | Requisito |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` |
+| DeepSeek Harness | `>=0.3.0-rc.4 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | Serviços do host | `tools`, `storageDomain` |
 | Dependências de execução | `fflate 0.8.3`, `zod 4.6.6` |
