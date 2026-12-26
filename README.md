@@ -26,6 +26,13 @@ DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 仅本地 
 dsh plugin --profile web add dsh-qms-capa
 ```
 
+### 装完后第一句试试
+
+> 我有一批 NCR 不良记录，帮我入库去重，再查出这个批次在库存和途中命中了多少。
+
+*(自带样例路径：`samples/quickstart/input/ncrs.csv`，零准备直接可测)*
+
+
 2. 最小配置（`cordis.patch.yml`，宿主 profile 须提供 `tools` 与 `storageDomain` 服务）：
 
 ```yaml
@@ -42,6 +49,8 @@ node samples/quickstart/run.mjs --check
 ```
 
 卸载命令：`dsh plugin --profile web remove dsh-qms-capa`。
+
+**首跑对话示例**：*「用 `qms_ncr` 导入我的不合格品报告 CSV，自动去重并列出待启动 CAPA 整改的批次与缺陷代码。」*
 
 ## 核心能力
 

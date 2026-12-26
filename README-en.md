@@ -26,6 +26,13 @@ DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Local `qms
 dsh plugin --profile web add dsh-qms-capa
 ```
 
+### Try this first after install
+
+> 我有一批 NCR 不良记录，帮我入库去重，再查出这个批次在库存和途中命中了多少。
+
+*(Bundled sample: `samples/quickstart/input/ncrs.csv`)*
+
+
 2. Minimal configuration (`cordis.patch.yml`, requires host `tools` and `storageDomain` services):
 
 ```yaml
@@ -42,6 +49,8 @@ node samples/quickstart/run.mjs --check
 ```
 
 Uninstall with `dsh plugin --profile web remove dsh-qms-capa`.
+
+**First-run chat prompt:** *"Ingest my non-conformance report CSV with `qms_ncr`, deduplicate rows, and list lots requiring CAPA follow-up."*
 
 ## Core Capabilities
 
