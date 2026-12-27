@@ -5,7 +5,7 @@
 [English](README-en.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 仅本地 `qms` 存储域、无网络请求、无模型调用
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · 仅本地 `qms` 存储域、无网络请求、无模型调用
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -52,6 +52,11 @@ node samples/quickstart/run.mjs --check
 
 **首跑对话示例**：*「用 `qms_ncr` 导入我的不合格品报告 CSV，自动去重并列出待启动 CAPA 整改的批次与缺陷代码。」*
 
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
+
 ## 核心能力
 
 - **NCR 去重入库**：`qms_ncr` 校验 8 列固定表头与 5 个必填字段，按 `plant + material + lot + defect_code + found_date` 规范化去重，重复行仅返回既有 `ncr_id` 且不覆盖原数量。
@@ -97,7 +102,7 @@ NCR CSV 经 `qms_ncr` 去重写入本地 `qms` 存储域后，经 `qms_batch_ali
 
 | 维度 | 要求 |
 |---|---|
-| DeepSeek Harness | `>=0.4.0-alpha.1 <0.5.0-0` |
+| DeepSeek Harness | `>=0.4.0-rc.1 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | 宿主服务依赖 | `tools`、`storageDomain` |
 | 运行时依赖 | `fflate 0.8.3`、`zod 4.6.6` |
