@@ -139,7 +139,7 @@ All notable changes to `dsh-qms-capa` are documented here. The format follows Ke
 
 - Five-language READMEs: English, 简体中文, Español, Português, हिन्दी.
 - Local workflow SVG at `docs/assets/dsh-qms-capa-flow.svg`.
-- Family cross-links (domain index, checker family, `dsh-kit`), compatibility, permissions, and related-work sections.
+- Family cross-links (domain index, checker family, `perrylink-dsh-kit`), compatibility, permissions, and related-work sections.
 - Standard repository files: `SECURITY.md`, `PRIVACY.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, and `icon.svg`.
 
 ### Changed
